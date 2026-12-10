@@ -2,27 +2,25 @@
 
 /*
   สีและขนาดตัวอักษรของทั้งเว็บอยู่ที่นี่ที่เดียว
-  อยากเปลี่ยนสี แก้ค่าในบล็อก :root ด้านล่างได้เลย
+  สีดึงมาจาก CI ของแบรนด์: พื้นครีมกระดาษ ตัวอักษรดำ
+  เหลืองแดด = Fresh Together, ฟ้าเทอร์ควอยซ์ = Soft Together
 */
 :root {
   /* พื้นหลังและตัวหนังสือ */
-  --cream: #fbf6ee;
-  --sand: #f3e7d6;
-  --ink: #3d2f28;
-  --ink-soft: #6b5a50;
+  --paper: #f5f1e1;
+  --paper-deep: #ebe4cc;
+  --bottle: #e8dec7;
+  --ink: #1e1b18;
+  --ink-soft: #4f4a43;
 
-  /* Fresh Together — แดดของวันออกไปลุย */
-  --sun: #f2a63b;
-  --sun-soft: #fde9c6;
+  /* Fresh Together — เหลืองแดด */
+  --sun: #f5f013;
+  --sun-soft: #faf7bf;
 
-  /* Soft Together — จันทร์ของคืนที่ได้พัก */
-  --moon: #6f72b0;
-  --moon-soft: #e4e3f4;
-  --night: #2f3260;
-
-  /* ธรรมชาติ */
-  --leaf: #6c9a6a;
-  --leaf-soft: #dcebd6;
+  /* Soft Together — ฟ้าเทอร์ควอยซ์ */
+  --turq: #57c7c8;
+  --turq-soft: #d5efec;
+  --turq-deep: #1d6f71;
 
   /* ปุ่มไลน์ */
   --line: #06c755;
@@ -30,17 +28,16 @@
 }
 
 @theme inline {
-  --color-cream: var(--cream);
-  --color-sand: var(--sand);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-bottle: var(--bottle);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-sun: var(--sun);
   --color-sun-soft: var(--sun-soft);
-  --color-moon: var(--moon);
-  --color-moon-soft: var(--moon-soft);
-  --color-night: var(--night);
-  --color-leaf: var(--leaf);
-  --color-leaf-soft: var(--leaf-soft);
+  --color-turq: var(--turq);
+  --color-turq-soft: var(--turq-soft);
+  --color-turq-deep: var(--turq-deep);
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
 
@@ -48,12 +45,12 @@
   --font-display: var(--font-heading);
 
   /* ขนาดตัวอักษร (มือถือก่อน แล้วขยายบนจอใหญ่) */
-  --text-eyebrow: 0.875rem;
+  --text-eyebrow: 0.9375rem;
   --text-body: 1.0625rem;
   --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.3125rem);
-  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  --text-h1: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+  --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  --text-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-h1: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem);
 }
 
 html {
@@ -61,7 +58,7 @@ html {
 }
 
 body {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-size: var(--text-body);
   line-height: 1.75;
@@ -71,5 +68,12 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading), sans-serif;
+  font-weight: 400;
   line-height: 1.35;
+}
+
+/* เส้นใต้แบบวาดมือ */
+.scribble {
+  background-image: linear-gradient(transparent 62%, var(--hl, var(--sun)) 62%, var(--hl, var(--sun)) 88%, transparent 88%);
+  padding: 0 0.04em;
 }

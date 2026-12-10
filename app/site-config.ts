@@ -4,11 +4,16 @@
 */
 export const site = {
   name: "Celebrating Life",
-  // TODO: ใส่ LINE ID จริง (ตัวอย่างนี้ยังไม่ใช่บัญชีจริง)
-  lineId: "@celebratinglife",
-  phone: "",
+  // บัญชี LINE กำลังจะเปิด พอเปิดจริงแล้วให้คัดลอกลิงก์จากบัญชีจริงมาใส่ที่ lineUrl ด้านล่าง
+  lineId: "CelebratingLife",
+  phoneDisplay: "065 198 9224",
+  phoneTel: "+66651989224",
   facebookUrl: "",
   instagramUrl: "",
+  parentBrand: {
+    name: "Cosmos & Harmony",
+    url: "https://cosmosandharmony.com/",
+  },
 };
 
 export const lineUrl = `https://line.me/R/ti/p/${encodeURIComponent(site.lineId)}`;

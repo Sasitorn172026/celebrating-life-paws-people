@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Mitr, Noto_Sans_Thai } from "next/font/google";
+import { Itim, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 
-const heading = Mitr({
+const heading = Itim({
   variable: "--font-heading",
   subsets: ["thai", "latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
 });
 
 const body = Noto_Sans_Thai({
@@ -19,7 +19,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 const title = "Celebrating Life | Paws & People แชมพูสำหรับคนและเพื่อนสี่ขา";
 const description =
-  "ออกไปลุยด้วยกัน กลับมากอดกัน คอลเลกชันแชมพู Paws & People สำหรับคนและเพื่อนสี่ขา มี Fresh Together สำหรับคู่สายลุย และ Soft Together สำหรับคู่สายกอด";
+  "ออกไปลุยด้วยกัน กลับมากอดกัน คอลเลกชันแชมพู Paws & People สำหรับคนและเพื่อนสี่ขา มี Fresh Together สำหรับคู่สายลุย และ Soft Together สำหรับคู่สายกอด จาก Celebrating Life แบรนด์ในเครือ Cosmos & Harmony";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf6ee",
+  themeColor: "#f5f1e1",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
