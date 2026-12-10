@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 /*
+  ฟอนต์: ภาษาอังกฤษใช้ Citizen (Adobe Fonts) ภาษาไทยใช้ Athiti
   สีและขนาดตัวอักษรของทั้งเว็บอยู่ที่นี่ที่เดียว
   สีดึงมาจาก CI ของแบรนด์: พื้นครีมกระดาษ ตัวอักษรดำ
   เหลืองแดด = Fresh Together, ฟ้าเทอร์ควอยซ์ = Soft Together
@@ -41,8 +42,8 @@
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
 
-  --font-sans: var(--font-athiti);
-  --font-display: var(--font-athiti);
+  --font-sans: "citizen", var(--font-athiti), sans-serif;
+  --font-display: "citizen", var(--font-athiti), sans-serif;
 
   /* ขนาดตัวอักษร (มือถือก่อน แล้วขยายบนจอใหญ่) */
   --text-small: 1.1875rem;
@@ -69,7 +70,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-athiti), sans-serif;
+  font-family: "citizen", var(--font-athiti), sans-serif;
   font-weight: 600;
   line-height: 1.35;
 }

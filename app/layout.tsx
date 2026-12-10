@@ -45,6 +45,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="th"
       className={`${athiti.variable} h-full antialiased`}
     >
+      <head>
+        {/* ฟอนต์ภาษาอังกฤษ Citizen จาก Adobe Fonts (โปรเจกต์ celebrating-life) */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://use.typekit.net/ekw5kif.css" />
+      </head>
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );
