@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Itim, Noto_Sans_Thai } from "next/font/google";
+import { Athiti } from "next/font/google";
 import "./globals.css";
 
-const heading = Itim({
-  variable: "--font-heading",
+// ฟอนต์ Athiti ใช้ทั้งหัวข้อและเนื้อหา
+const athiti = Athiti({
+  variable: "--font-athiti",
   subsets: ["thai", "latin"],
-  weight: "400",
-});
-
-const body = Noto_Sans_Thai({
-  variable: "--font-body",
-  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const siteUrl = "https://celebrating-life.vercel.app";
@@ -47,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${heading.variable} ${body.variable} h-full antialiased`}
+      className={`${athiti.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
