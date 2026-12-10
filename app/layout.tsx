@@ -17,7 +17,7 @@ const siteUrl = "https://celebrating-life.vercel.app";
 
 const title = "Celebrating Life | Paws & People แชมพูสำหรับคนและเพื่อนสี่ขา";
 const description =
-  "ออกไปลุยด้วยกัน กลับมากอดกัน คอลเลกชันแชมพู Paws & People สำหรับคนและเพื่อนสี่ขา มี Fresh Together สำหรับคู่สายลุย และ Soft Together สำหรับคู่สายกอด จาก Celebrating Life แบรนด์ในเครือ Cosmos & Harmony";
+  "ออกไปลุยด้วยกัน กลับมากอดกัน Collection แชมพู Paws & People สำหรับคนและเพื่อนสี่ขา มี Fresh Together สำหรับคู่สายลุย และ Soft Together สำหรับคู่สายกอด จาก Celebrating Life แบรนด์ในเครือ Cosmos & Harmony";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

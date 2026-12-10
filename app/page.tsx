@@ -183,7 +183,7 @@ const faqs = [
   },
   {
     q: "ซื้อได้ตอนไหน ราคาเท่าไหร่",
-    a: "Paws & People กำลังจะเปิดตัว ราคา ขนาด และรายละเอียดส่วนผสม สอบถามได้ทาง LINE",
+    a: "Paws & People ยังอยู่ในช่วง Coming soon ราคา ขนาด และรายละเอียดส่วนผสม สอบถามได้ทาง LINE",
   },
 ];
 
@@ -199,8 +199,8 @@ export default function Home() {
             <Image src="/brand/logo.png" alt={site.name} width={900} height={410} sizes="100px" className="h-11 w-auto" loading="eager" />
           </a>
           <nav className="hidden gap-6 text-ink-soft md:flex">
-            <a href="#collection" className="hover:text-ink">คอลเลกชัน</a>
-            <a href="#story" className="hover:text-ink">เรื่องราวของเรา</a>
+            <a href="#collection" className="hover:text-ink">Collection</a>
+            <a href="#story" className="hover:text-ink">Brand Storytelling</a>
             <a href="#faq" className="hover:text-ink">คำถาม</a>
             <a href="#contact" className="hover:text-ink">ติดต่อ</a>
           </nav>
@@ -229,13 +229,13 @@ export default function Home() {
                 กลับมา<span className="scribble" style={{ ["--hl" as string]: "var(--turq)" }}>กอด</span>กัน
               </h1>
               <p className="mt-4 text-lead text-ink-soft">
-                คอลเลกชันแชมพูสำหรับคนและเพื่อนสี่ขา
+                Collection แชมพูสำหรับคนและเพื่อนสี่ขา
                 เพื่อช่วงเวลาดี ๆ ที่ได้ดูแลกัน
               </p>
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
                 <LineButton />
                 <a href="#collection" className="font-display text-lg underline decoration-2 underline-offset-4 hover:text-turq-deep">
-                  ดูคอลเลกชัน
+                  ดู Collection
                 </a>
               </div>
             </div>
@@ -276,12 +276,12 @@ export default function Home() {
         <section id="collection" className="scroll-mt-16 py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-5">
             <SectionTitle
-              eyebrow="คอลเลกชัน Paws & People"
+              eyebrow="Collection Paws & People"
               title="เลือกคู่จากโมเมนต์ที่ใช้ด้วยกัน"
               intro="สองโมเมนต์ แต่ละโมเมนต์มีสองขวด ขวดหนึ่งสำหรับคน อีกขวดสำหรับเพื่อนสี่ขา"
             />
             <p className="mx-auto mt-4 w-fit rounded-full border-2 border-ink bg-sun px-4 py-1 font-display">
-              กำลังจะเปิดตัว
+              Coming soon
             </p>
             <div className="mt-10 grid gap-8 md:grid-cols-2">
               {collections.map((c) => {
@@ -336,7 +336,7 @@ export default function Home() {
               </div>
             </div>
             <div className="text-center md:text-left">
-              <p className="text-eyebrow font-semibold tracking-wide text-ink-soft">เรื่องราวของแบรนด์</p>
+              <p className="text-eyebrow font-semibold tracking-wide text-ink-soft">Brand Storytelling</p>
               <h2 className="mt-1 text-h2">ใส่ใจกันผ่านกิจวัตรเล็ก ๆ</h2>
               <p className="mt-4 text-lead text-ink-soft">
                 Celebrating Life ต่อยอดจากความคิดสร้างสรรค์ของ Cosmos &amp; Harmony
