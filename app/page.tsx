@@ -101,8 +101,8 @@ function SectionTitle({ eyebrow, title, intro }: { eyebrow: string; title: React
   );
 }
 
-function Bottle({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
-  return <Image src={src} alt={alt} width={400} height={1106} sizes="(min-width: 768px) 140px, 25vw" className={`h-auto ${className}`} />;
+function Bottle({ src, alt, className = "", preload = false }: { src: string; alt: string; className?: string; preload?: boolean }) {
+  return <Image src={src} alt={alt} width={400} height={1106} sizes="(min-width: 768px) 200px, 30vw" preload={preload} className={`h-auto ${className}`} />;
 }
 
 /* ---------- ข้อมูลบนหน้า ---------- */
@@ -212,7 +212,7 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <Doodle kind="swirl" className="absolute left-4 top-6 h-14 w-14 text-ink/30 md:left-10" />
           <Doodle kind="sun" className="absolute right-6 top-8 h-12 w-12 text-ink md:hidden" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pb-14 pt-10 md:grid-cols-[1.05fr_1fr] md:pb-20 md:pt-14">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pb-14 pt-10 md:grid-cols-[0.9fr_1.1fr] md:pb-20 md:pt-14">
             <div className="text-center md:text-left">
               <Image
                 src="/brand/logo.png"
@@ -240,18 +240,34 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-md">
-              <div aria-hidden="true" className="absolute inset-x-4 bottom-0 top-10 rounded-[45%_55%_40%_60%/55%_45%_55%_45%] bg-paper-deep" />
-              <div className="relative flex items-end justify-center">
-                <Bottle src="/brand/bottle-fresh-people.png" alt="Fresh Together For People" className="w-[24%] -rotate-3" />
-                <Bottle src="/brand/bottle-fresh-paws.png" alt="Fresh Together For Paws" className="-ml-2 w-[24%] rotate-2" />
-                <Bottle src="/brand/bottle-soft-people.png" alt="Soft Together For People" className="-ml-1 w-[24%] -rotate-2" />
-                <Bottle src="/brand/bottle-soft-paws.png" alt="Soft Together For Paws" className="-ml-2 w-[24%] rotate-3" />
-              </div>
-              <div className="relative mt-3 flex justify-around font-display text-small">
-                <span className="flex items-center gap-1"><Doodle kind="sun" className="h-6 w-6" /> Fresh Together</span>
-                <span className="flex items-center gap-1"><Doodle kind="moon" className="h-6 w-6" /> Soft Together</span>
-              </div>
+            <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-5">
+              {[
+                { key: "fresh", name: "Fresh Together", bg: "bg-sun", tilt: "-rotate-2", doodle: "sun" as const },
+                { key: "soft", name: "Soft Together", bg: "bg-turq", tilt: "rotate-2", doodle: "moon" as const },
+              ].map((g) => (
+                <figure
+                  key={g.key}
+                  className={`relative flex flex-col items-center rounded-[2rem] border-2 border-ink px-2 pb-3 pt-6 shadow-[5px_5px_0_var(--ink)] sm:rounded-[2.5rem] sm:pt-8 ${g.bg} ${g.tilt}`}
+                >
+                  <div className="flex w-full items-end justify-center">
+                    <Bottle
+                      src={`/brand/bottle-${g.key}-people.png`}
+                      alt={`${g.name} For People`}
+                      className="relative z-10 w-[56%] drop-shadow-[6px_8px_6px_rgba(30,27,24,0.35)]"
+                      preload
+                    />
+                    <Bottle
+                      src={`/brand/bottle-${g.key}-paws.png`}
+                      alt={`${g.name} For Paws`}
+                      className="-ml-[14%] w-[48%] drop-shadow-[6px_8px_6px_rgba(30,27,24,0.35)]"
+                      preload
+                    />
+                  </div>
+                  <figcaption className="mt-2 flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-ink bg-paper px-2 py-0.5 font-display text-[0.9rem] sm:px-3 sm:text-lg">
+                    <Doodle kind={g.doodle} className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" /> {g.name}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
@@ -307,7 +323,7 @@ export default function Home() {
                       <ul className="mt-5 grid grid-cols-2 gap-3">
                         {c.formulas.map((f) => (
                           <li key={f.label} className={`flex flex-col items-center rounded-2xl border-2 border-ink/15 p-3 text-center ${fresh ? "bg-sun-soft/60" : "bg-turq-soft/60"}`}>
-                            <Bottle src={f.bottle} alt={`${c.name} ${f.label}`} className="w-16 sm:w-20" />
+                            <Bottle src={f.bottle} alt={`${c.name} ${f.label}`} className="w-24 sm:w-28" />
                             <span className="mt-2 font-display text-lg">{f.label}</span>
                             <span className="text-small text-ink-soft">{f.detail}</span>
                           </li>
