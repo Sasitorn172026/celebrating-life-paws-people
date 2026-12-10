@@ -201,8 +201,8 @@ export default function Home() {
           <nav className="hidden gap-6 text-ink-soft md:flex">
             <a href="#collection" className="hover:text-ink">Collection</a>
             <a href="#story" className="hover:text-ink">Brand Storytelling</a>
-            <a href="#faq" className="hover:text-ink">คำถาม</a>
-            <a href="#contact" className="hover:text-ink">ติดต่อ</a>
+            <a href="#faq" className="hover:text-ink">FAQ</a>
+            <a href="#contact" className="hover:text-ink">Contact</a>
           </nav>
         </div>
       </header>
@@ -248,7 +248,7 @@ export default function Home() {
                 <Bottle src="/brand/bottle-soft-people.png" alt="Soft Together For People" className="-ml-1 w-[24%] -rotate-2" />
                 <Bottle src="/brand/bottle-soft-paws.png" alt="Soft Together For Paws" className="-ml-2 w-[24%] rotate-3" />
               </div>
-              <div className="relative mt-3 flex justify-around font-display text-base">
+              <div className="relative mt-3 flex justify-around font-display text-small">
                 <span className="flex items-center gap-1"><Doodle kind="sun" className="h-6 w-6" /> Fresh Together</span>
                 <span className="flex items-center gap-1"><Doodle kind="moon" className="h-6 w-6" /> Soft Together</span>
               </div>
@@ -294,7 +294,7 @@ export default function Home() {
                     }`}
                   >
                     <div className="px-6 pt-6 text-center">
-                      <p className="text-sm text-ink-soft">Collection</p>
+                      <p className="text-small text-ink-soft">Collection</p>
                       <h3 className="mt-1">
                         <Image src={c.titleImg} alt={c.name} width={700} height={305} sizes="224px" className="mx-auto h-auto w-56" />
                       </h3>
@@ -309,7 +309,7 @@ export default function Home() {
                           <li key={f.label} className={`flex flex-col items-center rounded-2xl border-2 border-ink/15 p-3 text-center ${fresh ? "bg-sun-soft/60" : "bg-turq-soft/60"}`}>
                             <Bottle src={f.bottle} alt={`${c.name} ${f.label}`} className="w-16 sm:w-20" />
                             <span className="mt-2 font-display text-lg">{f.label}</span>
-                            <span className="text-sm text-ink-soft">{f.detail}</span>
+                            <span className="text-small text-ink-soft">{f.detail}</span>
                           </li>
                         ))}
                       </ul>
@@ -360,7 +360,7 @@ export default function Home() {
         {/* 5. คำถามที่พบบ่อย */}
         <section id="faq" className="scroll-mt-16 py-16 md:py-24">
           <div className="mx-auto max-w-3xl px-5">
-            <SectionTitle eyebrow="คำถามที่พบบ่อย" title="สงสัยตรงไหน ดูตรงนี้ก่อน" />
+            <SectionTitle eyebrow="FAQ" title="สงสัยตรงไหน ดูตรงนี้ก่อน" />
             <div className="mt-10 space-y-3">
               {faqs.map((f) => (
                 <details key={f.q} className="group rounded-2xl border-2 border-ink bg-paper p-5 open:bg-white/60">
@@ -381,7 +381,7 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-[2.5rem] border-2 border-ink bg-sun-soft px-6 py-12 text-center md:px-12">
               <Doodle kind="sun" className="absolute -left-3 -top-3 h-20 w-20 text-ink" />
               <Doodle kind="moon" className="absolute -bottom-3 -right-2 h-20 w-20 text-ink" />
-              <p className="relative text-eyebrow font-semibold tracking-wide text-ink-soft">ติดต่อเรา</p>
+              <p className="relative text-eyebrow font-semibold tracking-wide text-ink-soft">Contact</p>
               <h2 className="relative mt-1 text-h2">อยากได้คู่ไหน ทักมาคุยกันได้</h2>
               <p className="relative mx-auto mt-3 max-w-xl text-ink-soft">
                 เล่าให้ฟังได้เลยว่าเพื่อนสี่ขาที่บ้านเป็นสายลุยหรือสายกอด
@@ -391,7 +391,7 @@ export default function Home() {
                 <LineButton />
                 <PhoneButton />
               </div>
-              <p className="relative mt-4 text-sm text-ink-soft">LINE ID: {site.lineId}</p>
+              <p className="relative mt-4 text-small text-ink-soft">LINE ID: {site.lineId}</p>
               {(site.facebookUrl || site.instagramUrl) && (
                 <div className="relative mt-3 flex justify-center gap-3">
                   {site.facebookUrl && <a href={site.facebookUrl} target="_blank" rel="noopener noreferrer" className="underline">Facebook</a>}
@@ -405,7 +405,7 @@ export default function Home() {
 
       {/* 7. ส่วนท้าย */}
       <footer className="border-t-2 border-ink/10 pb-28 pt-8 md:pb-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-5 text-center text-sm text-ink-soft md:flex-row md:justify-between md:text-left">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-5 text-center text-small text-ink-soft md:flex-row md:justify-between md:text-left">
           <Image src="/brand/logo.png" alt={site.name} width={900} height={410} sizes="90px" className="h-10 w-auto" />
           <p>
             แบรนด์ในเครือ{" "}

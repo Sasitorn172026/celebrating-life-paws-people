@@ -11,7 +11,7 @@
   --paper-deep: #ebe4cc;
   --bottle: #e8dec7;
   --ink: #1e1b18;
-  --ink-soft: #4f4a43;
+  --ink-soft: #37332e;
 
   /* Fresh Together — เหลืองแดด */
   --sun: #f5f013;
@@ -45,9 +45,10 @@
   --font-display: var(--font-heading);
 
   /* ขนาดตัวอักษร (มือถือก่อน แล้วขยายบนจอใหญ่) */
-  --text-eyebrow: 0.9375rem;
-  --text-body: 1.0625rem;
-  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.3125rem);
+  --text-small: 1.0625rem;
+  --text-eyebrow: 1.0625rem;
+  --text-body: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
+  --text-lead: clamp(1.3125rem, 1.2rem + 0.6vw, 1.5rem);
   --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
   --text-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
   --text-h1: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem);
@@ -61,7 +62,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-size: var(--text-body);
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 h1,
