@@ -13,9 +13,7 @@ const body = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
 });
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+const siteUrl = "https://celebrating-life.vercel.app";
 
 const title = "Celebrating Life | Paws & People แชมพูสำหรับคนและเพื่อนสี่ขา";
 const description =
@@ -25,7 +23,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: {
+    url: "/",
     title,
     description,
     siteName: "Celebrating Life",
