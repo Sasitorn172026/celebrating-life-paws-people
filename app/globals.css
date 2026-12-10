@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+/*
+  สีและขนาดตัวอักษรของทั้งเว็บอยู่ที่นี่ที่เดียว
+  อยากเปลี่ยนสี แก้ค่าในบล็อก :root ด้านล่างได้เลย
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* พื้นหลังและตัวหนังสือ */
+  --cream: #fbf6ee;
+  --sand: #f3e7d6;
+  --ink: #3d2f28;
+  --ink-soft: #6b5a50;
+
+  /* Fresh Together — แดดของวันออกไปลุย */
+  --sun: #f2a63b;
+  --sun-soft: #fde9c6;
+
+  /* Soft Together — จันทร์ของคืนที่ได้พัก */
+  --moon: #6f72b0;
+  --moon-soft: #e4e3f4;
+  --night: #2f3260;
+
+  /* ธรรมชาติ */
+  --leaf: #6c9a6a;
+  --leaf-soft: #dcebd6;
+
+  /* ปุ่มไลน์ */
+  --line: #06c755;
+  --line-dark: #05a547;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-moon: var(--moon);
+  --color-moon-soft: var(--moon-soft);
+  --color-night: var(--night);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+
+  /* ขนาดตัวอักษร (มือถือก่อน แล้วขยายบนจอใหญ่) */
+  --text-eyebrow: 0.875rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.3125rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --text-h1: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), sans-serif;
+  line-height: 1.35;
 }
