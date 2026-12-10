@@ -5,7 +5,7 @@
 export const site = {
   name: "Celebrating Life",
   // บัญชี LINE กำลังจะเปิด พอเปิดจริงแล้วให้คัดลอกลิงก์จากบัญชีจริงมาใส่ที่ lineUrl ด้านล่าง
-  lineId: "CelebratingLife",
+  lineId: "@celebratinglife",
   phoneDisplay: "065 198 9224",
   phoneTel: "+66651989224",
   facebookUrl: "",
@@ -16,4 +16,4 @@ export const site = {
   },
 };
 
-export const lineUrl = `https://line.me/R/ti/p/${encodeURIComponent(site.lineId)}`;
+export const lineUrl = `https://line.me/R/ti/p/${site.lineId}`;
