@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { lineUrl, site } from "./site-config";
+import { lineUrl, parentLineUrl, site } from "./site-config";
 
 /* ---------- ไอคอนเล็ก ๆ ---------- */
 
@@ -288,6 +288,38 @@ export default function Home() {
           </div>
         </section>
 
+        {/* วิดีโอลายเส้น */}
+        <section id="moments" className="py-16 md:py-20">
+          <div className="mx-auto max-w-5xl px-5">
+            <SectionTitle eyebrow="Moments" title="ทุกโมเมนต์ที่ได้อยู่ด้วยกัน" />
+            <div className="mt-10 grid items-stretch gap-6 md:grid-cols-[3fr_4fr]">
+              {[
+                { src: "/video/symbols.mp4", poster: "/video/symbols-poster.jpg", w: 540, h: 720, label: "ลายเส้นสัญลักษณ์ของแบรนด์ขยับเป็นแอนิเมชัน แดด ดาว จันทร์ และปีก", tilt: "-rotate-1" },
+                { src: "/video/cuddle.mp4", poster: "/video/cuddle-poster.jpg", w: 772, h: 540, label: "แอนิเมชันลายเส้นคนกับเพื่อนสี่ขาซุกตัวกอดกัน", tilt: "rotate-1" },
+              ].map((v) => (
+                <div
+                  key={v.src}
+                  className={`flex items-center justify-center overflow-hidden rounded-[2rem] border-2 border-ink bg-white shadow-[5px_5px_0_var(--ink)] ${v.tilt}`}
+                >
+                  <video
+                    src={v.src}
+                    poster={v.poster}
+                    width={v.w}
+                    height={v.h}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={v.label}
+                    className="h-auto max-h-[28rem] w-full object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 3. สินค้า */}
         <section id="collection" className="scroll-mt-16 py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-5">
@@ -360,15 +392,29 @@ export default function Home() {
                 สู่ผลิตภัณฑ์ดูแลคน สัตว์เลี้ยง และบ้าน
                 ที่ชวนให้เราใส่ใจกันผ่านกิจวัตรเล็ก ๆ ในทุกวัน
               </p>
-              <a
-                href={site.parentBrand.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-turq-soft px-6 py-3 font-display text-lg transition hover:bg-turq"
-              >
-                ดูสินค้าอื่นของ {site.parentBrand.name}
-                <span aria-hidden="true">↗</span>
-              </a>
+              <div className="mt-6 rounded-3xl border-2 border-ink bg-paper p-5">
+                <p className="font-display text-lg">ช้อปสินค้า {site.parentBrand.name}</p>
+                <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
+                  <a
+                    href={site.parentBrand.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-turq-soft px-6 py-3 font-display text-lg transition hover:bg-turq"
+                  >
+                    ดูเว็บไซต์
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={parentLineUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-line px-6 py-3 font-display text-lg text-white transition hover:bg-line-dark"
+                  >
+                    <LineIcon className="h-6 w-6 text-white" />
+                    LINE {site.parentBrand.lineId}
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>

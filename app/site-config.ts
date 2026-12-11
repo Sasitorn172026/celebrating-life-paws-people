@@ -13,7 +13,9 @@ export const site = {
   parentBrand: {
     name: "Cosmos & Harmony",
     url: "https://cosmosandharmony.com/",
+    lineId: "@cosmosandharmony",
   },
 };
 
 export const lineUrl = `https://line.me/R/ti/p/${site.lineId}`;
+export const parentLineUrl = `https://line.me/R/ti/p/${site.parentBrand.lineId}`;
